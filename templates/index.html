@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Finance Tracker</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}"/>
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen">
+    <div class="login-card">
+      <h1>💰 Finance Tracker</h1>
+      <p class="subtitle">Sign in to continue</p>
+      <input type="text" id="username" placeholder="Username" value="admin"/>
+      <input type="password" id="password" placeholder="Password" value="admin123"/>
+      <button onclick="login()">Login</button>
+      <p id="login-error" class="error"></p>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app" class="hidden">
+
+    <!-- HEADER -->
+    <header>
+      <div class="header-left">
+        <span class="logo">💰 Finance Tracker</span>
+      </div>
+      <div class="header-right">
+        <span id="welcome-msg"></span>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- SUMMARY CARDS -->
+      <section class="summary-grid">
+        <div class="card income-card">
+          <p class="card-label">Total Income</p>
+          <p class="card-value" id="total-income">—</p>
+        </div>
+        <div class="card expense-card">
+          <p class="card-label">Total Expense</p>
+          <p class="card-value" id="total-expense">—</p>
+        </div>
+        <div class="card balance-card">
+          <p class="card-label">Balance</p>
+          <p class="card-value" id="balance">—</p>
+        </div>
+      </section>
+
+      <!-- ADD TRANSACTION FORM (admin only) -->
+      <section id="form-section" class="hidden">
+        <div class="form-card">
+          <h2>Add Transaction</h2>
+          <div class="form-grid">
+            <input type="number" id="f-amount" placeholder="Amount" min="0.01" step="0.01"/>
+            <select id="f-type">
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+            <input type="text" id="f-category" placeholder="Category"/>
+            <input type="date" id="f-date"/>
+            <input type="text" id="f-notes" placeholder="Notes (optional)" class="full-width"/>
+          </div>
+          <button class="btn-add" onclick="addTransaction()">+ Add Transaction</button>
+          <p id="form-error" class="error"></p>
+        </div>
+      </section>
+
+      <!-- FILTERS -->
+      <section class="filters-bar">
+        <select id="filter-type" onchange="loadTransactions()">
+          <option value="">All Types</option>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <input type="text" id="filter-category" placeholder="Filter by category" oninput="loadTransactions()"/>
+        <input type="date" id="filter-from" onchange="loadTransactions()"/>
+        <input type="date" id="filter-to" onchange="loadTransactions()"/>
+        <select id="filter-order" onchange="loadTransactions()">
+          <option value="-date">Newest First</option>
+          <option value="date">Oldest First</option>
+          <option value="-amount">Highest Amount</option>
+          <option value="amount">Lowest Amount</option>
+        </select>
+        <button class="btn-clear" onclick="clearFilters()">Clear</button>
+      </section>
+
+      <!-- TRANSACTIONS TABLE -->
+      <section class="table-section">
+        <h2>Transactions</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Notes</th>
+                <th id="actions-col" class="hidden">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="transactions-body">
+              <tr><td colspan="7" class="loading">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

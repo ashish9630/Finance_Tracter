@@ -1,0 +1,238 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f0f2f5;
+  color: #1a1a2e;
+  min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+.error  { color: #e74c3c; font-size: 0.85rem; margin-top: 8px; min-height: 18px; }
+
+/* ── LOGIN ── */
+#login-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+}
+
+.login-card {
+  background: #fff;
+  padding: 40px 36px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+.login-card h1 { font-size: 1.8rem; margin-bottom: 6px; }
+.login-card .subtitle { color: #888; margin-bottom: 24px; font-size: 0.9rem; }
+
+.login-card input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+.login-card input:focus { outline: none; border-color: #0f3460; }
+
+.login-card button {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, #0f3460, #533483);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.login-card button:hover { opacity: 0.9; }
+
+/* ── HEADER ── */
+header {
+  background: linear-gradient(135deg, #0f3460, #533483);
+  color: #fff;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.logo { font-size: 1.3rem; font-weight: 700; }
+.header-right { display: flex; align-items: center; gap: 16px; font-size: 0.9rem; }
+
+.btn-logout {
+  padding: 7px 16px;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+.btn-logout:hover { background: rgba(255,255,255,0.25); }
+
+/* ── MAIN ── */
+main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
+
+/* ── SUMMARY CARDS ── */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px 28px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  border-left: 5px solid transparent;
+}
+.income-card  { border-left-color: #2ecc71; }
+.expense-card { border-left-color: #e74c3c; }
+.balance-card { border-left-color: #3498db; }
+
+.card-label { font-size: 0.82rem; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.card-value { font-size: 1.9rem; font-weight: 700; }
+.income-card  .card-value { color: #2ecc71; }
+.expense-card .card-value { color: #e74c3c; }
+.balance-card .card-value { color: #3498db; }
+
+/* ── FORM ── */
+.form-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px 28px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  margin-bottom: 24px;
+}
+.form-card h2 { font-size: 1.1rem; margin-bottom: 16px; color: #333; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.full-width { grid-column: 1 / -1; }
+
+.form-grid input,
+.form-grid select {
+  padding: 10px 12px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+.form-grid input:focus,
+.form-grid select:focus { outline: none; border-color: #0f3460; }
+
+.btn-add {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #0f3460, #533483);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-add:hover { opacity: 0.9; }
+
+/* ── FILTERS ── */
+.filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  background: #fff;
+  padding: 16px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+.filters-bar input,
+.filters-bar select {
+  padding: 9px 12px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  flex: 1;
+  min-width: 130px;
+}
+.filters-bar input:focus,
+.filters-bar select:focus { outline: none; border-color: #0f3460; }
+
+.btn-clear {
+  padding: 9px 18px;
+  background: #f0f2f5;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: background 0.2s;
+}
+.btn-clear:hover { background: #e2e6ea; }
+
+/* ── TABLE ── */
+.table-section { background: #fff; border-radius: 14px; padding: 24px 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+.table-section h2 { font-size: 1.1rem; margin-bottom: 16px; color: #333; }
+
+.table-wrapper { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+thead tr { background: #f8f9fa; }
+th { padding: 12px 14px; text-align: left; font-weight: 600; color: #555; border-bottom: 2px solid #eee; }
+td { padding: 12px 14px; border-bottom: 1px solid #f0f0f0; color: #333; }
+tbody tr:hover { background: #fafbfc; }
+tbody tr:last-child td { border-bottom: none; }
+
+.loading { text-align: center; color: #aaa; padding: 40px !important; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.badge-income  { background: #d5f5e3; color: #1e8449; }
+.badge-expense { background: #fde8e8; color: #c0392b; }
+
+.amount-income  { color: #2ecc71; font-weight: 600; }
+.amount-expense { color: #e74c3c; font-weight: 600; }
+
+.btn-delete {
+  padding: 5px 12px;
+  background: #fde8e8;
+  color: #c0392b;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  transition: background 0.2s;
+}
+.btn-delete:hover { background: #f5b7b1; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .summary-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr 1fr; }
+  header { padding: 12px 16px; }
+  main { padding: 16px 12px; }
+}
